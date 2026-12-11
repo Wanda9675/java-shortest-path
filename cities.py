@@ -1,0 +1,15 @@
+EDGES = [
+    ("Jakarta", "Bandung", 150),
+    ("Jakarta", "Cirebon", 260),
+    ("Bandung", "Cirebon", 130),
+    ("Bandung", "Yogyakarta", 430),
+    ("Cirebon", "Semarang", 270),
+    ("Semarang", "Yogyakarta", 115),
+    ("Semarang", "Surakarta", 100),
+    ("Yogyakarta", "Surakarta", 65),
+    ("Semarang", "Surabaya", 350),
+    ("Surakarta", "Surabaya", 260),
+    ("Surakarta", "Malang", 280),
+    ("Surabaya", "Malang", 95),
+    ("Surabaya", "Banyuwangi", 300),
+]

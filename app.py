@@ -1,0 +1,16 @@
+import streamlit as st
+
+st.set_page_config(page_title="MatrixLab", page_icon="🧮", layout="wide")
+
+pages = [
+    st.Page("views/team.py", title="Team Profiles", icon=":material/groups:", default=True),
+    st.Page("views/overview.py", title="Project Overview", icon=":material/description:"),
+    st.Page("views/shortest_path.py", title="Shortest Path", icon=":material/route:"),
+]
+
+with st.sidebar:
+    st.markdown("### MatrixLab")
+    st.caption("Final Project Aljabar Linear")
+
+page = st.navigation(pages)
+page.run()
