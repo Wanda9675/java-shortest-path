@@ -7,51 +7,51 @@ from cities import COORDS, EDGES
 from dijkstra import build_graph, shortest_path
 
 st.title("Shortest Path Between Two Cities on Java Island")
-st.write("Pilih kota asal dan kota tujuan untuk mencari rute terpendek.")
+st.write("Select an origin city and a destination city to find the shortest route.")
 
-daftar_kota = sorted(build_graph(EDGES).keys())
+city_list = sorted(build_graph(EDGES).keys())
 
-kiri, kanan = st.columns(2)
-asal = kiri.selectbox("Kota asal", daftar_kota, index=0)
-tujuan = kanan.selectbox("Kota tujuan", daftar_kota, index=len(daftar_kota) - 1)
+left, right = st.columns(2)
+origin = left.selectbox("Origin city", city_list, index=0)
+destination = right.selectbox("Destination city", city_list, index=len(city_list) - 1)
 
-if st.button("Cari rute terpendek", type="primary"):
-    if asal == tujuan:
-        st.warning("Kota asal dan tujuan sama. Pilih dua kota yang berbeda.")
+if st.button("Find shortest path", type="primary"):
+    if origin == destination:
+        st.warning("The origin and destination are the same. Please choose two different cities.")
     else:
-        total, rute = shortest_path(EDGES, asal, tujuan)
+        total, route = shortest_path(EDGES, origin, destination)
         if total is None:
-            st.error("Tidak ada jalur yang menghubungkan kedua kota.")
+            st.error("There is no route connecting these two cities.")
         else:
-            # 1. Hasil rute jalan (Dijkstra)
-            st.success(f"Jarak rute terpendek lewat jalan: {total} km")
-            st.write("Rute: " + " → ".join(rute))
+            # 1. Road route result (Dijkstra)
+            st.success(f"Shortest road distance: {total} km")
+            st.write("Route: " + " → ".join(route))
 
-            # 2. Hitung vektor perpindahan
-            A = np.array(COORDS[asal])
-            B = np.array(COORDS[tujuan])
+            # 2. Displacement vector
+            A = np.array(COORDS[origin])
+            B = np.array(COORDS[destination])
             v = B - A
-            besar = np.linalg.norm(v)
-            besar_km = besar * 111
+            magnitude = np.linalg.norm(v)
+            magnitude_km = magnitude * 111
 
-            st.subheader("Vektor perpindahan")
-            st.write(f"Titik asal A ({asal}) = ({A[0]:.2f}, {A[1]:.2f})")
-            st.write(f"Titik tujuan B ({tujuan}) = ({B[0]:.2f}, {B[1]:.2f})")
-            st.write(f"Vektor v = B - A = ({v[0]:.2f}, {v[1]:.2f})")
-            st.write(f"Magnitudo |v| = {besar:.2f} derajat, kira-kira {besar_km:.0f} km garis lurus")
+            st.subheader("Displacement vector")
+            st.write(f"Origin point A ({origin}) = ({A[0]:.2f}, {A[1]:.2f})")
+            st.write(f"Destination point B ({destination}) = ({B[0]:.2f}, {B[1]:.2f})")
+            st.write(f"Vector v = B - A = ({v[0]:.2f}, {v[1]:.2f})")
+            st.write(f"Magnitude |v| = {magnitude:.2f} degrees, approximately {magnitude_km:.0f} km in a straight line")
 
-            # 3. Gambar
+            # 3. Plot
             fig, ax = plt.subplots(figsize=(10, 4))
             fig.patch.set_facecolor("#0F172A")
             ax.set_facecolor("#1E293B")
 
-            for kota, (x, y) in COORDS.items():
+            for city, (x, y) in COORDS.items():
                 ax.scatter(x, y, color="#F1F5F9", zorder=3)
-                ax.text(x, y + 0.12, kota, color="#F1F5F9", fontsize=9, ha="center")
+                ax.text(x, y + 0.12, city, color="#F1F5F9", fontsize=9, ha="center")
 
-            xs = [COORDS[k][0] for k in rute]
-            ys = [COORDS[k][1] for k in rute]
-            ax.plot(xs, ys, color="#22D3EE", linewidth=2, label="Rute jalan (Dijkstra)")
+            xs = [COORDS[c][0] for c in route]
+            ys = [COORDS[c][1] for c in route]
+            ax.plot(xs, ys, color="#22D3EE", linewidth=2, label="Road route (Dijkstra)")
 
             ax.annotate(
                 "",
@@ -59,15 +59,15 @@ if st.button("Cari rute terpendek", type="primary"):
                 xytext=(A[0], A[1]),
                 arrowprops=dict(arrowstyle="->", color="#FB7185", lw=2.5),
             )
-            ax.plot([], [], color="#FB7185", label="Vektor perpindahan")
+            ax.plot([], [], color="#FB7185", label="Displacement vector")
 
-            ax.set_xlabel("Bujur (X)", color="#F1F5F9")
-            ax.set_ylabel("Lintang (Y)", color="#F1F5F9")
+            ax.set_xlabel("Longitude (X)", color="#F1F5F9")
+            ax.set_ylabel("Latitude (Y)", color="#F1F5F9")
             ax.tick_params(colors="#F1F5F9")
             ax.set_aspect("equal")
             ax.legend(loc="lower left")
             st.pyplot(fig)
 
-with st.expander("Lihat data jalan antar kota"):
-    tabel = pd.DataFrame(EDGES, columns=["Kota A", "Kota B", "Jarak (km)"])
-    st.dataframe(tabel)
+with st.expander("View road data between cities"):
+    table = pd.DataFrame(EDGES, columns=["City A", "City B", "Distance (km)"])
+    st.dataframe(table)
