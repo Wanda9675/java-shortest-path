@@ -10,7 +10,7 @@ pages = [
 
 with st.sidebar:
     st.markdown("### MatrixLab")
-    st.caption("Final Project Aljabar Linear")
+    st.caption("Linear Algebra Final Project")
 
 page = st.navigation(pages)
 page.run()
