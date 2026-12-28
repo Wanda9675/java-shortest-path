@@ -6,8 +6,8 @@ st.title("Geometric Transformations")
 
 file = st.file_uploader("Upload an image", type=["png", "jpg", "jpeg"])
 if file is None:
-    st.info("Please upload an image to start.")
-    st.stop()
+    st.caption("Showing a sample image. Upload your own image to replace it.")
+    file = "test_image.png"
 
 img = ImageOps.exif_transpose(Image.open(file)).convert("RGBA")
 img.thumbnail((800, 800))
